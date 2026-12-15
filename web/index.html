@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>手部动作跟随 · RH56F1</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <main>
+    <header class="masthead">
+      <div>
+        <p class="device">INSPIRE ROBOTS <span>RH56F1-E2L-T1</span></p>
+        <h1>手部动作跟随</h1>
+      </div>
+      <div class="mast-actions">
+        <span class="status" id="motion-status" data-state="idle">待机</span>
+        <button id="stop" class="stop" disabled>停止跟随 <kbd>Esc</kbd></button>
+      </div>
+    </header>
+    <div class="workspace">
+      <section class="camera-card" aria-labelledby="camera-title">
+        <div class="panel-title">
+          <h2 id="camera-title">摄像头</h2>
+          <span id="camera-status" class="status" data-state="idle">未开启</span>
+        </div>
+        <div class="view" id="view">
+          <video id="video" playsinline muted></video>
+          <canvas id="overlay" aria-hidden="true"></canvas>
+          <div class="view-idle" id="view-idle"><p>开启摄像头，将一只手放入画面</p></div>
+          <div class="view-meta"><span id="hand-label">等待手部</span><span id="fps">— FPS</span></div>
+        </div>
+        <div class="camera-actions">
+          <button class="action" id="camera">开启摄像头</button>
+          <label for="mirror" class="toggle"><input id="mirror" type="checkbox" checked>镜像预览</label>
+        </div>
+      </section>
+      <aside class="controls">
+        <section class="panel" aria-labelledby="cal-title">
+          <div class="panel-title">
+            <h2 id="cal-title">手势校准</h2><span id="cal-status" class="status" data-state="idle">待校准</span>
+          </div>
+          <p>手掌朝向镜头，保持同一只手。采集时保持姿势约半秒。</p>
+          <div class="cal-buttons">
+            <button id="capture-open" disabled>采集张手</button>
+            <button id="capture-closed" disabled>采集握拳</button>
+          </div>
+          <label for="side" class="toggle"><input id="side" type="checkbox">跟随拇指侧摆</label>
+        </section>
+        <section class="panel connection" aria-labelledby="serial-title">
+          <div class="panel-title">
+            <h2 id="serial-title">灵巧手连接</h2><span id="serial-status" class="status" data-state="idle">未连接</span>
+          </div>
+          <div class="serial-fields">
+            <label>串口<input id="port" value="COM21" list="ports" maxlength="8" autocomplete="off" spellcheck="false"><datalist id="ports"></datalist></label>
+            <label>波特率<select id="baud">
+              <option>115200</option><option>57600</option><option>19200</option><option>921600</option>
+            </select></label>
+            <label>设备 ID<input id="device-id" type="number" min="1" max="254" value="1"></label>
+          </div>
+          <p id="connection-hint">请先关闭占用串口的因时上位机。</p>
+          <div class="serial-actions">
+            <button id="connect">连接串口</button>
+            <button id="arm" class="action" disabled>启用跟随</button>
+          </div>
+        </section>
+      </aside>
+      <section class="motion-card" aria-labelledby="channel-title">
+        <div class="panel-title"><h2 id="channel-title">六通道动作</h2><span class="key"><i></i>屈曲比例 <span>目标 / 回读</span></span></div>
+        <div id="channels" class="channels"></div>
+      </section>
+    </div>
+    <p id="message" class="notice" role="status" aria-live="polite">启动摄像头后，分别采集张手和握拳。可以先完成预览和校准。</p>
+  </main>
+</body>
+</html>

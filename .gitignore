@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+node_modules/
+/web/vendor/hand_landmarker.task
+/web/vendor/hand_landmarker.task.download
